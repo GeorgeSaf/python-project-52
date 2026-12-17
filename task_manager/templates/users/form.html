@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }} — Менеджер задач{% endblock %}
+
+{% block content %}
+<section class="mx-auto max-w-xl rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+    <h1 class="mb-8 text-3xl font-bold">{{ page_title }}</h1>
+
+    <form method="post" class="space-y-5" novalidate>
+        {% csrf_token %}
+
+        {% for error in form.non_field_errors %}
+            <p role="alert" class="text-sm text-red-700">{{ error }}</p>
+        {% endfor %}
+
+        {% for field in form %}
+            <div>
+                <label for="{{ field.id_for_label }}"
+                       class="mb-2 block text-sm font-medium">
+                    {{ field.label }}
+                </label>
+
+                {{ field }}
+
+                {% for error in field.errors %}
+                    <p role="alert" class="mt-2 text-sm text-red-700">
+                        {{ error }}
+                    </p>
+                {% endfor %}
+            </div>
+        {% endfor %}
+
+        <button type="submit"
+                class="rounded-lg bg-blue-600 px-6 py-3 font-semibold text-white hover:bg-blue-700">
+            {{ submit_label }}
+        </button>
+    </form>
+</section>
+{% endblock %}

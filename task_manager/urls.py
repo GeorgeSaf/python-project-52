@@ -17,9 +17,23 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path
 
+from .user_views import (
+    RegistrationView,
+    SignInView,
+    SignOutView,
+    UserDeleteView,
+    UsersListView,
+    UserUpdateView,
+)
 from .views import index
 
 urlpatterns = [
     path("", index, name="index"),
+    path("users/", UsersListView.as_view(), name="users"),
+    path("users/create/", RegistrationView.as_view(), name="user_create"),
+    path("users/<int:pk>/update/", UserUpdateView.as_view(), name="user_update"),
+    path("users/<int:pk>/delete/", UserDeleteView.as_view(), name="user_delete"),
+    path("login/", SignInView.as_view(), name="login"),
+    path("logout/", SignOutView.as_view(), name="logout"),
     path('admin/', admin.site.urls),
 ]

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="mb-8 text-3xl font-bold">Пользователи</h1>
+
+<div class="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+    <table class="w-full text-left text-sm">
+        <thead class="bg-slate-100">
+            <tr>
+                <th class="p-4">Имя пользователя</th>
+                <th class="p-4">Имя</th>
+                <th class="p-4">Фамилия</th>
+                <th class="p-4">Действия</th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+            {% for person in users %}
+            <tr>
+                <td class="p-4">{{ person.username }}</td>
+                <td class="p-4">{{ person.first_name }}</td>
+                <td class="p-4">{{ person.last_name }}</td>
+                <td class="p-4">
+                    <a href="{% url 'user_update' person.pk %}"
+                       class="mr-4 text-blue-700 hover:underline">Изменить</a>
+                    <a href="{% url 'user_delete' person.pk %}"
+                       class="text-red-700 hover:underline">Удалить</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4" class="p-6 text-slate-500">
+                    Пользователей пока нет
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

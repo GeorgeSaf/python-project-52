@@ -17,19 +17,32 @@
                 Менеджер задач
             </a>
             <div class="flex flex-wrap items-center gap-3 sm:gap-6">
-                <a href="/users/"
+                <a href="{% url 'users' %}"
                    class="text-sm font-medium text-slate-600 hover:text-blue-600">
                     Пользователи
                 </a>
-                <a href="/login/"
-                   class="text-sm font-medium text-slate-600 hover:text-blue-600">
-                    Вход
-                </a>
-                <a href="/users/create/"
-                   class="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold
-                          text-white hover:bg-blue-700">
-                    Регистрация
-                </a>
+
+                {% if user.is_authenticated %}
+                    <span class="text-sm text-slate-500">
+                        {{ user.username }}
+                    </span>
+                    <form method="post" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button type="submit"
+                                class="rounded-lg border border-slate-200 px-4 py-2 text-sm font-semibold">
+                            Выход
+                        </button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'login' %}"
+                       class="text-sm font-medium text-slate-600 hover:text-blue-600">
+                        Вход
+                    </a>
+                    <a href="{% url 'user_create' %}"
+                       class="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white">
+                        Регистрация
+                    </a>
+                {% endif %}
             </div>
         </nav>
     </header>
