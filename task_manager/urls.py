@@ -31,6 +31,7 @@ urlpatterns = [
     path("", index, name="index"),
     path("statuses/", include("statuses.urls")),
     path("tasks/", include("tasks.urls")),
+    path("labels/", include("labels.urls")),
     path("users/", UsersListView.as_view(), name="users"),
     path("users/create/", RegistrationView.as_view(), name="user_create"),
     path("users/<int:pk>/update/", UserUpdateView.as_view(), name="user_update"),

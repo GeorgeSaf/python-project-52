@@ -48,6 +48,18 @@ class TaskFormMixin:
     page_title = ""
     submit_label = ""
 
+    def get_form(self, form_class=None):
+        form = super().get_form(form_class)
+
+        for field in form.fields.values():
+            field.widget.attrs["class"] = (
+                "block w-full rounded-lg border border-slate-300 "
+                "bg-white px-3 py-2 text-sm"
+            )
+
+        form.fields["labels"].widget.attrs["size"] = 6
+        return form
+
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context["page_title"] = self.page_title

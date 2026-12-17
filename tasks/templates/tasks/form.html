@@ -21,6 +21,11 @@
                 </label>
 
                 {{ field }}
+                {% if field.name == "labels" %}
+                    <p class="mt-1 text-xs text-slate-500">
+                        Для выбора нескольких меток удерживайте Ctrl.
+                    </p>
+                {% endif %}
 
                 {% for error in field.errors %}
                     <p role="alert" class="mt-2 text-sm text-red-700">

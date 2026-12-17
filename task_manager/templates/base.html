@@ -23,6 +23,10 @@
                 </a>
 
                 {% if user.is_authenticated %}
+                    <a href="{% url 'labels' %}"
+                       class="text-sm font-medium text-slate-600 hover:text-blue-600">
+                        Метки
+                    </a>
                     <a href="{% url 'tasks' %}"
                        class="text-sm font-medium text-slate-600 hover:text-blue-600">
                         Задачи
