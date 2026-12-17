@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="rounded-2xl border border-slate-200 bg-white
+                px-6 py-12 shadow-sm sm:px-12 sm:py-16">
+    <div class="max-w-2xl">
+        <h1 class="text-3xl font-bold tracking-tight text-slate-900
+                   sm:text-5xl">
+            Добро пожаловать в Менеджер задач!
+        </h1>
+        <p class="mt-5 text-lg leading-8 text-slate-600">
+            Удобный сервис для управления задачами, их статусами
+            и исполнителями.
+        </p>
+        <a href="/users/create/"
+           class="mt-8 inline-flex rounded-lg bg-blue-600 px-6 py-3
+                  text-base font-semibold text-white hover:bg-blue-700">
+            Регистрация
+        </a>
+    </div>
+</section>
+{% endblock %}

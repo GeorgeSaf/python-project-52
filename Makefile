@@ -1,13 +1,16 @@
 install:
 	uv sync --frozen
 
+build-css:
+	uv run python manage.py tailwind build --force
+
 collectstatic:
 	uv run python manage.py collectstatic --noinput
 
 migrate:
 	uv run python manage.py migrate --noinput
 
-setup: install collectstatic migrate
+setup: install build-css collectstatic migrate
 
 dev:
 	uv run python manage.py runserver

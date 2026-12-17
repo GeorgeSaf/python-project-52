@@ -4,4 +4,4 @@ set -euo pipefail
 curl -LsSf https://astral.sh/uv/install.sh | sh
 export PATH="$HOME/.local/bin:$PATH"
 
-make setup
+make install && make build-css && make collectstatic && make migrate

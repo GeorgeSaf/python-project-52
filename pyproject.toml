@@ -5,6 +5,7 @@ requires-python = ">=3.12"
 dependencies = [
     "dj-database-url>=3.1.2",
     "django>=6.1.4",
+    "django-tailwind-cli>=4.10.1",
     "gunicorn>=27.0.1",
     "psycopg2-binary>=2.9.13",
     "python-dotenv>=1.2.4",
