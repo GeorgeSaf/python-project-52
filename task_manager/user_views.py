@@ -3,6 +3,7 @@ from django.contrib.auth import logout as auth_logout
 from django.contrib.auth.mixins import UserPassesTestMixin
 from django.contrib.auth.models import User
 from django.contrib.auth.views import LoginView, LogoutView
+from django.db.models.deletion import ProtectedError
 from django.shortcuts import redirect
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, DeleteView, ListView, UpdateView
@@ -75,7 +76,14 @@ class UserDeleteView(OwnerOnlyMixin, DeleteView):
     success_url = reverse_lazy("users")
 
     def form_valid(self, form):
-        response = super().form_valid(form)
+        try:
+            response = super().form_valid(form)
+        except ProtectedError:
+            messages.error(
+                self.request,
+                "Невозможно удалить пользователя",
+            )
+            return redirect("users")
         auth_logout(self.request)
         messages.success(self.request, "Пользователь успешно удален")
         return response

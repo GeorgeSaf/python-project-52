@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+    <h1 class="mb-8 text-3xl font-bold">{{ task.name }}</h1>
+
+    <dl class="divide-y divide-slate-100">
+        <div class="grid gap-2 py-4 sm:grid-cols-3">
+            <dt class="font-semibold">Описание</dt>
+            <dd class="whitespace-pre-wrap sm:col-span-2">{{ task.description|default:"—" }}</dd>
+        </div>
+        <div class="grid gap-2 py-4 sm:grid-cols-3">
+            <dt class="font-semibold">Статус</dt>
+            <dd class="sm:col-span-2">{{ task.status.name }}</dd>
+        </div>
+        <div class="grid gap-2 py-4 sm:grid-cols-3">
+            <dt class="font-semibold">Автор</dt>
+            <dd class="sm:col-span-2">{{ task.author.username }}</dd>
+        </div>
+        <div class="grid gap-2 py-4 sm:grid-cols-3">
+            <dt class="font-semibold">Исполнитель</dt>
+            <dd class="sm:col-span-2">
+                {{ task.executor.username|default:"—" }}
+            </dd>
+        </div>
+        <div class="grid gap-2 py-4 sm:grid-cols-3">
+            <dt class="font-semibold">Метки</dt>
+            <dd class="sm:col-span-2">
+                {% for label in task.labels.all %}
+                    <span class="mr-2 inline-block rounded-full bg-blue-50 px-3 py-1 text-sm text-blue-700">
+                        {{ label.name }}
+                    </span>
+                {% empty %}
+                    —
+                {% endfor %}
+            </dd>
+        </div>
+        <div class="grid gap-2 py-4 sm:grid-cols-3">
+            <dt class="font-semibold">Дата создания</dt>
+            <dd class="sm:col-span-2">
+                {{ task.created_at|date:"d.m.Y H:i" }}
+            </dd>
+        </div>
+    </dl>
+
+    <div class="mt-8 flex gap-5">
+        <a href="{% url 'task_update' task.pk %}"
+           class="text-blue-700 hover:underline">Изменить</a>
+        <a href="{% url 'tasks' %}"
+           class="text-slate-600 hover:underline">Все задачи</a>
+    </div>
+</section>
+{% endblock %}
