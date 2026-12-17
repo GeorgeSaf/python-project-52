@@ -23,6 +23,10 @@
                 </a>
 
                 {% if user.is_authenticated %}
+                    <a href="{% url 'statuses' %}"
+                       class="text-sm font-medium text-slate-600 hover:text-blue-600">
+                        Статусы
+                    </a>
                     <span class="text-sm text-slate-500">
                         {{ user.username }}
                     </span>

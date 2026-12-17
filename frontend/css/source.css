@@ -2,3 +2,4 @@
 @plugin "@tailwindcss/forms";
 
 @source "../../task_manager";
+@source "../../statuses";
