@@ -24,9 +24,7 @@
                     </label>
                 {% else %}
                     <label for="{{ field.id_for_label }}"
-                           class="mb-2 block text-sm font-medium">
-                        {{ field.label }}
-                    </label>
+                           class="mb-2 block text-sm font-medium">{{ field.label }}</label>
                     {{ field }}
                 {% endif %}
 
