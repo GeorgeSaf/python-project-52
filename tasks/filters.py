@@ -13,6 +13,10 @@ SELECT_STYLE = (
 )
 
 
+def executor_label(user):
+    return user.get_full_name() or user.get_username()
+
+
 class TaskFilter(django_filters.FilterSet):
     status = django_filters.ModelChoiceFilter(
         queryset=Status.objects.all(),
@@ -49,6 +53,10 @@ class TaskFilter(django_filters.FilterSet):
     class Meta:
         model = Task
         fields = ("status", "executor", "labels", "self_tasks")
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.filters["executor"].field.label_from_instance = executor_label
 
     def filter_self_tasks(self, queryset, name, value):
         if not value:

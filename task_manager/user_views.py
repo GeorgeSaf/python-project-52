@@ -1,5 +1,6 @@
 from django.contrib import messages
 from django.contrib.auth import logout as auth_logout
+from django.contrib.auth import update_session_auth_hash
 from django.contrib.auth.mixins import UserPassesTestMixin
 from django.contrib.auth.models import User
 from django.contrib.auth.views import LoginView, LogoutView
@@ -66,6 +67,8 @@ class UserUpdateView(OwnerOnlyMixin, FormPageMixin, UpdateView):
 
     def form_valid(self, form):
         response = super().form_valid(form)
+        if form.cleaned_data.get("password2"):
+            update_session_auth_hash(self.request, self.object)
         messages.success(self.request, "Пользователь успешно изменен")
         return response
 

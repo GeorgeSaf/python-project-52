@@ -10,7 +10,7 @@ from django.views.generic import (
 )
 from django_filters.views import FilterView
 
-from .filters import TaskFilter
+from .filters import TaskFilter, executor_label
 from .models import Task
 
 
@@ -60,6 +60,7 @@ class TaskFormMixin:
                 "bg-white px-3 py-2 text-sm"
             )
 
+        form.fields["executor"].label_from_instance = executor_label
         form.fields["labels"].widget.attrs["size"] = 6
         return form
 
