@@ -35,9 +35,6 @@
                        class="text-sm font-medium text-slate-600 hover:text-blue-600">
                         Статусы
                     </a>
-                    <span class="text-sm text-slate-500">
-                        {{ user.username }}
-                    </span>
                     <form method="post" action="{% url 'logout' %}">
                         {% csrf_token %}
                         <button type="submit"

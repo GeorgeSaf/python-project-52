@@ -67,7 +67,7 @@
             {% for task in tasks %}
                 <tr>
                     <td class="p-4">{{ task.pk }}</td>
-                    <td class="p-4 font-medium">{{ task.name }}</td>
+                    <td class="p-4 font-medium"><a href="{% url 'task_detail' task.pk %}" class="text-blue-700 hover:underline">{{ task.name }}</a></td>
                     <td class="p-4">{{ task.status.name }}</td>
                     <td class="p-4">{{ task.author.username }}</td>
                     <td class="p-4">
